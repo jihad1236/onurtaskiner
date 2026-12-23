@@ -46,4 +46,5 @@ abstract final class AppRoutes {
 
   static const editProfile = '/home/profile/edit';
   static const paymentHistory = '/home/profile/payments';
+  static const colour = '/home/profile/colour';
 }

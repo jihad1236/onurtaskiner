@@ -21,6 +21,7 @@ final bookingRoutes = <RouteBase>[
         bookingId: id,
         onBack: context.back,
         onInviteGuest: () => context.push(AppRoutes.invitation(id)),
+        onCompare: () => context.push(AppRoutes.compare),
         onGuestList: () => context.push(AppRoutes.guests(id)),
         onProceedToPayment: () => context.push(AppRoutes.payBooking(id)),
         bottomNavigationBar: const TabNavBar(),
@@ -36,6 +37,7 @@ final bookingRoutes = <RouteBase>[
             onBack: context.back,
             onProceedToPayment: () => context.push(AppRoutes.payBooking(id)),
             onInviteGuest: () => context.push(AppRoutes.invitation(id)),
+            onCompare: () => context.push(AppRoutes.compare),
             bottomNavigationBar: const TabNavBar(),
           );
         },

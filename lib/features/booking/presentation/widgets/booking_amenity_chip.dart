@@ -20,7 +20,7 @@ class BookingAmenityChip extends StatelessWidget {
       avatar: AppIcon(
         amenity.bookingIcon,
         size: 16.r,
-        color: AppColors.secondary,
+        color: Theme.of(context).colorScheme.secondary,
       ),
       label: Text(
         amenity.bookingLabel,

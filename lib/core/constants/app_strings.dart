@@ -354,4 +354,21 @@ abstract final class AppStrings {
   static const withdrawableBalance = 'Withdrawable Balance';
   static const noPayments = 'No payments yet';
   static const transactionId = 'Transaction ID';
+
+  // Temporary, until there is a backend to log in to.
+  static const skipForNow = 'Skip for now';
+
+  // Accent colour
+  static const colour = 'Colour';
+  static const pickColour = 'Pick a color!';
+  static const colourNavy = 'Navy';
+  static const colourGold = 'Gold';
+  static const colourPink = 'Pink';
+  static const colourGreen = 'Green';
+  static const colourRed = 'Red';
+  static const colourBlue = 'Blue';
+  static const colourPurple = 'Purple';
+  static const colourOrange = 'Orange';
+  static const colourMint = 'Mint';
+  static const colourBrown = 'Brown';
 }

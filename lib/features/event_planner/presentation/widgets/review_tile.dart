@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/responsive/sizer.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_icon.dart';
 import '../../domain/entities/venue_review.dart';
@@ -36,7 +37,7 @@ class ReviewTile extends StatelessWidget {
                         AppIcon(
                           AppAssets.iconStar,
                           size: 14.r,
-                          color: theme.colorScheme.secondary,
+                          color: AppColors.secondary,
                         ),
                     ],
                   ),

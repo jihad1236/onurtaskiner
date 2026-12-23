@@ -27,6 +27,7 @@ migrate_working_dir/
 .pub-cache/
 .pub/
 /build/
+/android/build/
 
 # Symbolication related
 app.*.symbols
@@ -90,3 +91,4 @@ android/key.properties
 **/ios/.symlinks/
 .claude/settings.local.json
 **/ios/Flutter/flutter_export_environment.sh
+config.bat

@@ -17,7 +17,11 @@ class AmenityChip extends StatelessWidget {
       backgroundColor: AppColors.secondaryLight,
       side: BorderSide.none,
       shape: const StadiumBorder(),
-      avatar: AppIcon(amenity.icon, size: 16.r, color: AppColors.secondary),
+      avatar: AppIcon(
+        amenity.icon,
+        size: 16.r,
+        color: Theme.of(context).colorScheme.secondary,
+      ),
       label: Text(
         amenity.label,
         style: Theme.of(

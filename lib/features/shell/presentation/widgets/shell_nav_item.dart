@@ -19,7 +19,8 @@ class ShellNavItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final color = isSelected
-        ? theme.colorScheme.secondary
+        ? theme.bottomNavigationBarTheme.selectedItemColor ??
+              theme.colorScheme.secondary
         : theme.colorScheme.onSurface.withValues(alpha: 0.6);
 
     return Semantics(

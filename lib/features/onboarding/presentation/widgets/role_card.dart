@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/responsive/sizer.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_icon.dart';
 
 /// Selectable role row. The selected one is outlined.
@@ -43,7 +44,7 @@ class RoleCard extends StatelessWidget {
             children: [
               CircleAvatar(
                 radius: 20.r,
-                backgroundColor: colors.secondary,
+                backgroundColor: AppColors.secondary,
                 foregroundColor: colors.onSecondary,
                 child: AppIcon(icon, size: 24.r),
               ),

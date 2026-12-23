@@ -67,6 +67,7 @@ final venueRoutes = <RouteBase>[
         builder: (context, state) => StartBookingScreen(
           venueId: state.pathParameters['id']!,
           onBack: context.back,
+          onCompare: () => context.push(AppRoutes.compare),
           onCreated: (bookingId) =>
               context.pushReplacement(AppRoutes.reviewBooking(bookingId)),
           bottomNavigationBar: const TabNavBar(),

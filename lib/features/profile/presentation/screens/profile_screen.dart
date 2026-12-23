@@ -23,6 +23,7 @@ class ProfileScreen extends ConsumerWidget {
     required this.onPaymentHistory,
     required this.onNotifications,
     required this.onSwitchRole,
+    required this.onColour,
     required this.onLogout,
     this.onBack,
     super.key,
@@ -34,6 +35,7 @@ class ProfileScreen extends ConsumerWidget {
   final VoidCallback onPaymentHistory;
   final VoidCallback onNotifications;
   final VoidCallback onSwitchRole;
+  final VoidCallback onColour;
   final VoidCallback onLogout;
   final VoidCallback? onBack;
 
@@ -91,6 +93,11 @@ class ProfileScreen extends ConsumerWidget {
             icon: AppAssets.iconProfileSwitch,
             label: AppStrings.switchRole,
             onTap: onSwitchRole,
+          ),
+          ProfileMenuTile(
+            icon: AppAssets.iconProfileColour,
+            label: AppStrings.colour,
+            onTap: onColour,
           ),
           ProfileMenuTile(
             icon: AppAssets.iconProfileLogout,

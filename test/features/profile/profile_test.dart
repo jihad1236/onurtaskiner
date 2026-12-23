@@ -54,6 +54,7 @@ void main() {
         onPaymentHistory: () {},
         onNotifications: () {},
         onSwitchRole: () {},
+        onColour: () {},
         onLogout: () {},
       ),
     );

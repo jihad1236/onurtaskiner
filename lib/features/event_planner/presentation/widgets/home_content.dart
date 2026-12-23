@@ -18,6 +18,7 @@ class HomeContent extends StatelessWidget {
     required this.onOpenVenue,
     this.onExploreVenues,
     this.onOpenServices,
+    this.onOpenServiceCategory,
     super.key,
   });
 
@@ -25,6 +26,7 @@ class HomeContent extends StatelessWidget {
   final ValueChanged<String> onOpenVenue;
   final VoidCallback? onExploreVenues;
   final VoidCallback? onOpenServices;
+  final ValueChanged<String>? onOpenServiceCategory;
 
   @override
   Widget build(BuildContext context) {
@@ -71,7 +73,9 @@ class HomeContent extends StatelessWidget {
         ),
         ServiceCarousel(
           services: home.services,
-          onSelected: (_) => (onOpenServices ?? comingSoon)(),
+          onSelected: (service) => onOpenServiceCategory == null
+              ? comingSoon()
+              : onOpenServiceCategory!(service.id),
         ),
       ],
     );

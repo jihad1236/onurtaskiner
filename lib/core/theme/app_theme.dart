@@ -4,15 +4,23 @@ import 'package:flutter/services.dart';
 import 'app_colors.dart';
 import 'app_typography.dart';
 
+/// Whether the user's accent has replaced the default navy and gold.
+extension AccentScheme on ColorScheme {
+  bool get isTinted => primary != AppColors.primary;
+}
+
 /// Light and dark themes, built from one recipe so they cannot drift apart.
+///
+/// With the default navy accent, highlights are gold. Any other accent takes
+/// over both, as in the pink design.
 abstract final class AppTheme {
-  static final ThemeData light = _build(
-    scheme: const ColorScheme.light(
-      primary: AppColors.primary,
+  static ThemeData light([Color accent = AppColors.primary]) => _build(
+    scheme: ColorScheme.light(
+      primary: accent,
       onPrimary: AppColors.white,
-      secondary: AppColors.secondary,
+      secondary: _highlight(accent),
       onSecondary: AppColors.white,
-      tertiary: AppColors.accent,
+      tertiary: _link(accent),
       onTertiary: AppColors.white,
       error: AppColors.error,
       onError: AppColors.white,
@@ -27,13 +35,13 @@ abstract final class AppTheme {
     overlayStyle: SystemUiOverlayStyle.dark,
   );
 
-  static final ThemeData dark = _build(
-    scheme: const ColorScheme.dark(
-      primary: AppColors.primary,
+  static ThemeData dark([Color accent = AppColors.primary]) => _build(
+    scheme: ColorScheme.dark(
+      primary: accent,
       onPrimary: AppColors.white,
-      secondary: AppColors.secondary,
+      secondary: _highlight(accent),
       onSecondary: AppColors.white,
-      tertiary: AppColors.accent,
+      tertiary: _link(accent),
       onTertiary: AppColors.white,
       error: AppColors.error,
       onError: AppColors.white,
@@ -47,6 +55,12 @@ abstract final class AppTheme {
     textDisabled: AppColors.darkTextDisabled,
     overlayStyle: SystemUiOverlayStyle.light,
   );
+
+  static Color _highlight(Color accent) =>
+      accent == AppColors.primary ? AppColors.secondary : accent;
+
+  static Color _link(Color accent) =>
+      accent == AppColors.primary ? AppColors.accent : accent;
 
   static ThemeData _build({
     required ColorScheme scheme,
@@ -81,13 +95,26 @@ abstract final class AppTheme {
         titleTextStyle: textTheme.titleLarge,
         systemOverlayStyle: overlayStyle,
       ),
+      // The pink design keeps the selected tab navy, which would vanish on the
+      // dark bar.
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
+        selectedItemColor: !scheme.isTinted
+            ? scheme.secondary
+            : scheme.brightness == Brightness.light
+            ? AppColors.primary
+            : scheme.primary,
+      ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           elevation: 0,
           backgroundColor: scheme.primary,
           foregroundColor: scheme.onPrimary,
-          disabledBackgroundColor: scheme.surfaceContainerHighest,
-          disabledForegroundColor: textDisabled,
+          disabledBackgroundColor: scheme.isTinted
+              ? scheme.primary.withValues(alpha: 0.12)
+              : scheme.surfaceContainerHighest,
+          disabledForegroundColor: scheme.isTinted
+              ? scheme.primary.withValues(alpha: 0.4)
+              : textDisabled,
           padding: const EdgeInsets.symmetric(vertical: 16),
           textStyle: textTheme.titleMedium?.copyWith(
             fontWeight: FontWeight.w600,

@@ -4,6 +4,7 @@ import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/responsive/sizer.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/coming_soon.dart';
 import '../../../../core/widgets/app_icon.dart';
 
@@ -68,10 +69,7 @@ class _MessageComposerState extends State<MessageComposer> {
           prefixIcon: IconButton(
             tooltip: AppStrings.emoji,
             onPressed: () => showComingSoon(context),
-            icon: AppIcon(
-              AppAssets.iconEmoji,
-              color: theme.colorScheme.secondary,
-            ),
+            icon: AppIcon(AppAssets.iconEmoji, color: AppColors.secondary),
           ),
           suffixIcon: ValueListenableBuilder(
             valueListenable: _text,
@@ -81,7 +79,7 @@ class _MessageComposerState extends State<MessageComposer> {
                     onPressed: () => showComingSoon(context),
                     icon: AppIcon(
                       AppAssets.iconAddLink,
-                      color: theme.colorScheme.secondary,
+                      color: AppColors.secondary,
                     ),
                   )
                 : IconButton(

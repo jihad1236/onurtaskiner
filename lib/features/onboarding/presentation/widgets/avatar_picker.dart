@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/responsive/sizer.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_icon.dart';
 import '../../../../core/widgets/media_picker_sheet.dart';
 
@@ -37,7 +38,7 @@ class AvatarPicker extends StatelessWidget {
               bottom: 0,
               child: CircleAvatar(
                 radius: 15.r,
-                backgroundColor: colors.secondary,
+                backgroundColor: AppColors.secondary,
                 foregroundColor: colors.onSecondary,
                 child: AppIcon(AppAssets.iconEdit, size: 16.r),
               ),

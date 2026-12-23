@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/error/failure.dart';
+import '../../../../core/widgets/app_page_bar.dart';
 import '../../../../core/widgets/failure_view.dart';
 import '../providers/compared_venues_provider.dart';
 import '../providers/favourite_venues_provider.dart';
@@ -33,6 +34,10 @@ class VenueDetailsScreen extends ConsumerWidget {
     final isFavourite = ref.watch(favouriteVenuesProvider).contains(venueId);
 
     return Scaffold(
+      // Errors and the loaded cover have their own back button.
+      appBar: details.isLoading && !details.hasValue
+          ? AppPageBar(title: '', onBack: onBack)
+          : null,
       bottomNavigationBar: bottomNavigationBar,
       body: details.when(
         data: (value) => ListView(

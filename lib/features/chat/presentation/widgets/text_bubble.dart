@@ -25,7 +25,7 @@ class TextBubble extends StatelessWidget {
       constraints: BoxConstraints(maxWidth: 260.w),
       padding: EdgeInsets.all(10.r),
       decoration: BoxDecoration(
-        color: AppColors.primary,
+        color: Theme.of(context).colorScheme.primary,
         borderRadius: BorderRadius.only(
           topLeft: isMine ? corner : Radius.zero,
           topRight: corner,

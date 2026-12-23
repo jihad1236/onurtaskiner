@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/error/failure.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/failure_view.dart';
 import '../providers/conversation_controller.dart';
 import '../widgets/conversation_app_bar.dart';
@@ -30,7 +31,15 @@ class ConversationScreen extends ConsumerWidget {
     final conversation = ref.watch(provider);
     final thread = conversation.value?.thread;
 
+    final colors = Theme.of(context).colorScheme;
+
     return Scaffold(
+      backgroundColor: colors.isTinted
+          ? Color.alphaBlend(
+              colors.primary.withValues(alpha: 0.12),
+              colors.surface,
+            )
+          : null,
       appBar: ConversationAppBar(
         thread: thread,
         onBack: onBack,

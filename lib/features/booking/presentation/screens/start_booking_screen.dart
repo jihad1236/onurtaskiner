@@ -17,6 +17,7 @@ class StartBookingScreen extends ConsumerWidget {
     required this.onBack,
     required this.onCreated,
     this.isFreePlan = false,
+    this.onCompare,
     this.bottomNavigationBar,
     super.key,
   });
@@ -29,6 +30,7 @@ class StartBookingScreen extends ConsumerWidget {
 
   /// Hides the venue details and calendar and locks decoration.
   final bool isFreePlan;
+  final VoidCallback? onCompare;
   final Widget? bottomNavigationBar;
 
   @override
@@ -65,6 +67,7 @@ class StartBookingScreen extends ConsumerWidget {
                   venue: value.venue,
                   title: AppStrings.startBooking,
                   onBack: onBack,
+                  onCompare: onCompare,
                 ),
               Padding(
                 padding: EdgeInsets.all(20.r),

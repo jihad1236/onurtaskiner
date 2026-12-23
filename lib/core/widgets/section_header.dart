@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import '../theme/app_theme.dart';
 import 'app_icon.dart';
 
 /// Section title with an optional text action on the right.
@@ -27,7 +29,9 @@ class SectionHeader extends StatelessWidget {
           TextButton.icon(
             onPressed: onAction,
             style: TextButton.styleFrom(
-              foregroundColor: theme.colorScheme.secondary,
+              foregroundColor: theme.colorScheme.isTinted
+                  ? theme.colorScheme.onSurface
+                  : theme.colorScheme.secondary,
             ),
             iconAlignment: IconAlignment.end,
             icon: actionIcon == null ? null : AppIcon(actionIcon!, size: 16),

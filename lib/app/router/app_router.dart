@@ -28,7 +28,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
         ),
       ),
-      authRoute,
+      authRoute(ref),
       GoRoute(
         path: AppRoutes.getStarted,
         builder: (context, state) => GetStartedScreen(
@@ -38,7 +38,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'role',
             builder: (context, state) => RoleSelectionScreen(
-              onContinue: () => context.go(AppRoutes.profileSetup),
+              // A planner who is only switching role has already signed in.
+              onContinue: () => ref.read(savedProfileProvider) == null
+                  ? context.push(AppRoutes.login)
+                  : context.go(AppRoutes.profileSetup),
             ),
             routes: [
               GoRoute(
