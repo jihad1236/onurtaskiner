@@ -1,0 +1,12 @@
+import '../../../../core/utils/result.dart';
+import '../entities/app_notification.dart';
+import '../repositories/notification_repository.dart';
+
+class GetNotifications {
+  const GetNotifications(this._repository);
+
+  final NotificationRepository _repository;
+
+  Future<Result<List<AppNotification>>> call() =>
+      _repository.getNotifications();
+}
