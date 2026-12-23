@@ -3,30 +3,30 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/constants/app_strings.dart';
-import '../features/auth/presentation/providers/auth_providers.dart';
 import '../features/booking/presentation/screens/booking_list_screen.dart';
 import '../features/chat/presentation/screens/chat_list_screen.dart';
 import '../features/checklist/presentation/screens/checklist_screen.dart';
 import '../features/event_planner/presentation/screens/planner_home_screen.dart';
+import '../features/onboarding/domain/entities/onboarding_role.dart';
 import '../features/onboarding/presentation/providers/onboarding_providers.dart';
 import '../features/profile/presentation/screens/profile_screen.dart';
 import '../features/settings/presentation/providers/theme_mode_provider.dart';
 import '../features/shell/presentation/models/shell_tab.dart';
 import '../features/shell/presentation/screens/shell_screen.dart';
+import 'logout.dart';
+import 'owner_home_page.dart';
 import 'router/app_routes.dart';
 
 /// Fills the shell's tabs and connects them to navigation.
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
 
-  Future<void> _logout(BuildContext context, WidgetRef ref) async {
-    await ref.read(logoutUseCaseProvider)();
-    if (context.mounted) context.go(AppRoutes.login);
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final profile = ref.watch(savedProfileProvider);
+    if (profile?.role == OnboardingRole.venueOwner) {
+      return const OwnerHomePage();
+    }
     final location = profile?.location ?? '';
 
     return ShellScreen(
@@ -63,7 +63,7 @@ class HomePage extends ConsumerWidget {
           onNotifications: () => context.push(AppRoutes.notifications),
           onSwitchRole: () => context.go(AppRoutes.roleSelection),
           onColour: () => context.push(AppRoutes.colour),
-          onLogout: () => _logout(context, ref),
+          onLogout: () => logout(context, ref),
         ),
       },
     );

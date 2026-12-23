@@ -167,6 +167,7 @@ abstract final class AppStrings {
   static const logIn = 'Log In';
   static const signUp = 'Sign Up';
   static const email = 'Email';
+  static const phoneNumber = 'Phone Number';
   static const emailHint = 'Enter your Email';
   static const phone = 'Phone';
   static const phoneNumberLabel = 'Phone Number';
@@ -371,4 +372,125 @@ abstract final class AppStrings {
   static const colourOrange = 'Orange';
   static const colourMint = 'Mint';
   static const colourBrown = 'Brown';
+
+  // Venue owner
+  static const ownerRoleLabel = 'Venue Owner';
+  static const addPaymentDetails = 'Please Add Payment Details';
+  static const upcomingBookings = 'Upcoming Bookings';
+  static const noUpcomingBookings =
+      'It looks like no events have been scheduled yet.';
+  static const recentReviews = 'Recent Reviews';
+  static const noReviews = 'No reviews have been submitted yet.';
+  static const addVenue = 'Add Venue';
+  static const pendingBooking = 'Pending Booking';
+  static const navOverview = 'Overview';
+  static const navVenue = 'Venue';
+  static const navTeam = 'Team';
+  static const myVenues = 'My Venues';
+  static const searchVenues = 'Search your venues...';
+  static const noVenues = 'It looks like no venue have been added yet.';
+  static const noVenueMatch = 'No venue matches your search.';
+  static const voiceSearch = 'Voice search';
+  static const venueDetails = 'Venue Details';
+  static const venueSetup = 'Venue Setup';
+  static const editLabel = 'Edit';
+  static const venueName = 'Venue Name';
+  static const venueLocation = 'Location';
+  static const numberOfGuests = 'Number Of Guests';
+  static const venueAmenities = 'Amenities';
+  static const selectFromHere = 'Select From Here';
+  static const addAmenity = 'Add amenity';
+  static const amenityName = 'Amenity name';
+  static const seatingArrangement = 'Seating Arrangement';
+  static const changePicture = 'Change picture';
+  static const saveAndContinue = 'Save & Continue';
+  static const skip = 'Skip';
+  static const venueSaved = 'Venue saved';
+  static const venueNotFound = 'This venue is no longer available.';
+  static const bookedLegend = 'Booked';
+  static const selectedLegend = 'Selected';
+  static const priceLabel = 'Price';
+  static const save = 'Save';
+  static const previousMonth = 'Previous month';
+  static const nextMonth = 'Next month';
+  static const bookingRequests = 'Booking Requests';
+  static const noRequests = 'No booking requests yet.';
+  static const accept = 'Accept';
+  static const decline = 'Decline';
+  static const view360 = '360 view';
+  static const sortNewest = 'Newest';
+  static const sortOldest = 'Oldest';
+  static const completed = 'Completed';
+  static const statusConfirmed = 'Confirmed';
+  static const statusPending = 'Pending';
+  static const statusCompleted = 'Completed';
+  static const statusDeclined = 'Declined';
+  static const bookingLabel = 'Booking';
+  static const costLabel = 'Cost';
+  static const notSet = 'Not set';
+  static const messageLabel = 'Message';
+  static const bookingNotFound = 'This booking is no longer available.';
+  static const addCard = 'Add Card';
+  static const addCardHint =
+      'Enter your credit card information into the box below';
+  static const cardNumber = 'Card Number';
+  static const cardExpiry = 'Expiry (MM/YY)';
+  static const cardCvc = 'CVC';
+  static const cardNumberInvalid = 'Enter a valid card number.';
+  static const cardExpiryInvalid = 'Use MM/YY.';
+  static const cardCvcInvalid = 'Enter 3 or 4 digits.';
+  static const paymentDetailsAdded = 'Payment details added';
+
+  // Team
+  static const manageShift = 'Manage Shift';
+  static const employeeSuffix = 'Employee';
+  static const noTeamVenues = 'Add a venue first to manage its team.';
+  static const scheduleTab = 'Schedule';
+  static const myTeamTab = 'My Team';
+  static const addShift = 'Add Shift';
+  static const noShifts = 'Currently, there are no shifts scheduled for you.';
+  static const createShift = 'Create Shift';
+  static const editShift = 'Edit Shift';
+  static const duration = 'Duration';
+  static const shiftName = 'Shift Name';
+  static const employees = 'Employees';
+  static const addEmployee = 'Add Employee';
+  static const noEmployeesToAdd = 'Add team members first.';
+  static const searchEmployee = 'Search employee...';
+  static const noTeamMembers = 'No team member has been added yet.';
+  static const membersSuffixTeam = 'Members';
+  static const addMemberManually = 'Add team member manually';
+  static const addMemberFromContacts = 'Add team member from contacts';
+  static const addTeamMember = 'Add Team Member';
+  static const employeeInformation = 'Employee Information';
+  static const position = 'Position';
+  static const delete = 'Delete';
+  static const shiftDates = 'Days';
+  static const memberNotFound = 'This team member no longer exists.';
+  static const shiftNotFound = 'This shift no longer exists.';
+
+  // Verification
+  static const verifyHeadline =
+      'Build trust with event planners and boost your visibility.';
+  static const getVerified = 'Get Verified';
+  static const maybeLater = 'Maybe Later';
+  static const verificationSubmission = 'Verification Submission';
+  static const fullName = 'Full Name';
+  static const nationalId = 'National ID';
+  static const businessCertificate = 'Business Registration Certificate';
+  static const shortBio = 'Short Bio';
+  static const clickToUpload = 'Click to upload';
+  static const uploadHint = 'JPG, JPEG, PNG less than 1MB';
+  static const submit = 'Submit';
+  static const thankYou = 'Thank You';
+  static const verificationReceived =
+      'We’ve received your request. Our team will review your details and notify you within 24–48 hours.';
+  static const continueToPayment = 'Continue';
+  static const youAreVerified = 'You’re Verified';
+  static const verifiedMessage =
+      'Your profile now includes a trust badge and will appear higher in searches.';
+  static const backToOverview = 'Back to Overview';
+  static const verificationIncomplete = 'Add your name and both documents.';
+  static const fileTooLarge = 'Choose a picture under 1MB.';
+  static const verifiedBadge = 'Verified';
 }

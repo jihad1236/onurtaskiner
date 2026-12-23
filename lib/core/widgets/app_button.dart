@@ -27,6 +27,14 @@ class AppButton extends StatelessWidget {
   /// The quieter second action, such as "Cancel".
   final bool outlined;
 
+  ButtonStyle _style(ColorScheme scheme) => outlined
+      ? ElevatedButton.styleFrom(
+          backgroundColor: scheme.surface,
+          foregroundColor: scheme.onSurface,
+          side: BorderSide(color: scheme.primary),
+        )
+      : ElevatedButton.styleFrom(backgroundColor: backgroundColor);
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
@@ -36,15 +44,13 @@ class AppButton extends StatelessWidget {
       height: height,
       child: ElevatedButton(
         onPressed: isLoading ? null : onPressed,
-        style: outlined
-            ? ElevatedButton.styleFrom(
-                backgroundColor: scheme.surface,
-                foregroundColor: scheme.onSurface,
-                side: BorderSide(color: scheme.primary),
-              )
-            : backgroundColor == null
-            ? null
-            : ElevatedButton.styleFrom(backgroundColor: backgroundColor),
+        // The height is fixed, so the theme's vertical padding would only clip
+        // the label of a shorter button.
+        style: _style(scheme).copyWith(
+          padding: const WidgetStatePropertyAll(
+            EdgeInsets.symmetric(horizontal: 16),
+          ),
+        ),
         child: isLoading
             ? const SizedBox.square(
                 dimension: 22,
@@ -57,7 +63,8 @@ class AppButton extends StatelessWidget {
                     Icon(icon, size: 20),
                     const SizedBox(width: 8),
                   ],
-                  Text(label),
+                  // Half-width buttons must shorten a long label, not overflow.
+                  Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
                 ],
               ),
       ),

@@ -47,4 +47,25 @@ abstract final class AppRoutes {
   static const editProfile = '/home/profile/edit';
   static const paymentHistory = '/home/profile/payments';
   static const colour = '/home/profile/colour';
+
+  // Venue owner
+  static const ownerSetup = '/home/owner/setup';
+  static const ownerProfile = '/home/owner/profile';
+  static const ownerAddCard = '/home/owner/payment-details';
+  static const ownerNewVenue = '/home/owner/venues/new';
+  static String ownerVenue(String id) => '/home/owner/venues/$id';
+  static String ownerEditVenue(String id) => '${ownerVenue(id)}/edit';
+  static String ownerBooking(String id) => '/home/owner/bookings/$id';
+  static String team(String venueId) => '/home/owner/team/$venueId';
+  static String newShift(String venueId) => '${team(venueId)}/shifts/new';
+  static String shift(String venueId, String id) =>
+      '${team(venueId)}/shifts/$id';
+  static String newMember(String venueId) => '${team(venueId)}/members/new';
+  static String member(String venueId, String id) =>
+      '${team(venueId)}/members/$id';
+  static const verify = '/home/owner/verify';
+  static const verifyForm = '$verify/form';
+  static const verifyThanks = '$verify/thanks';
+  static const verifyPayment = '$verify/payment';
+  static const verified = '$verify/done';
 }

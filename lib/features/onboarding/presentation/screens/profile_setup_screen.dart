@@ -10,7 +10,9 @@ import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/map_preview.dart';
 import '../../domain/entities/gender.dart';
+import '../../domain/entities/onboarding_role.dart';
 import '../providers/profile_setup_controller.dart';
+import '../providers/selected_role_provider.dart';
 import '../widgets/avatar_picker.dart';
 import '../widgets/category_grid.dart';
 import '../widgets/gender_field.dart';
@@ -102,13 +104,17 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
                 Text(AppStrings.selectFromMap, style: textTheme.titleMedium),
                 SizedBox(height: 8.h),
                 const MapPreview(),
-                SizedBox(height: 28.h),
-                Text(AppStrings.eventPreference, style: textTheme.titleLarge),
-                SizedBox(height: 16.h),
-                CategoryGrid(
-                  selected: state.preferences,
-                  onToggle: controller.togglePreference,
-                ),
+                // Event preferences only shape what a planner is shown.
+                if (ref.watch(selectedRoleProvider) ==
+                    OnboardingRole.eventPlanner) ...[
+                  SizedBox(height: 28.h),
+                  Text(AppStrings.eventPreference, style: textTheme.titleLarge),
+                  SizedBox(height: 16.h),
+                  CategoryGrid(
+                    selected: state.preferences,
+                    onToggle: controller.togglePreference,
+                  ),
+                ],
                 SizedBox(height: 24.h),
                 UpgradeBanner(onUpgrade: () => showComingSoon(context)),
                 SizedBox(height: 24.h),

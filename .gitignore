@@ -91,3 +91,4 @@ android/key.properties
 **/ios/.symlinks/
 .claude/settings.local.json
 **/ios/Flutter/flutter_export_environment.sh
+config.bat

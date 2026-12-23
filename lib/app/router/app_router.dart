@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/onboarding/domain/entities/onboarding_role.dart';
 import '../../features/onboarding/presentation/providers/onboarding_providers.dart';
 import '../../features/onboarding/presentation/screens/get_started_screen.dart';
 import '../../features/onboarding/presentation/screens/profile_setup_screen.dart';
@@ -10,6 +11,7 @@ import '../home_page.dart';
 import 'app_routes.dart';
 import 'auth_routes.dart';
 import 'booking_routes.dart';
+import 'owner_routes.dart';
 import 'service_routes.dart';
 import 'tab_routes.dart';
 import 'venue_routes.dart';
@@ -47,7 +49,12 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: 'profile',
                 builder: (context, state) => ProfileSetupScreen(
-                  onCompleted: () => context.go(AppRoutes.home),
+                  onCompleted: () => context.go(
+                    ref.read(savedProfileProvider)?.role ==
+                            OnboardingRole.venueOwner
+                        ? AppRoutes.ownerSetup
+                        : AppRoutes.home,
+                  ),
                 ),
               ),
             ],
@@ -62,6 +69,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           ...bookingRoutes,
           ...serviceRoutes(ref),
           ...tabRoutes,
+          ...ownerRoutes(ref),
         ],
       ),
     ],

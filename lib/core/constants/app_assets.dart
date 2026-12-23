@@ -77,6 +77,7 @@ abstract final class AppAssets {
   // Booking and invitations
   static const bookingHallCover = '$_images/booking_hall_cover.jpg';
   static const decorationPlan = '$_images/decoration_plan.jpg';
+  static const congratsCheck = '$_images/congrats_check.png';
   static const congratsConfetti = '$_images/congrats_confetti.png';
   static const payMastercard = '$_images/pay_mastercard.png';
   static const payDebit = '$_images/pay_debit.png';

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/widgets/app_icon.dart';
-import '../models/shell_tab.dart';
+import '../models/nav_tab.dart';
 
 class ShellNavItem extends StatelessWidget {
   const ShellNavItem({
@@ -11,7 +11,7 @@ class ShellNavItem extends StatelessWidget {
     super.key,
   });
 
-  final ShellTab tab;
+  final NavTab tab;
   final bool isSelected;
   final VoidCallback onTap;
 
@@ -33,7 +33,10 @@ class ShellNavItem extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              AppIcon(tab.icon, color: color),
+              if (tab.symbol case final symbol?)
+                Icon(symbol, color: color)
+              else
+                AppIcon(tab.icon!, color: color),
               const SizedBox(height: 4),
               Text(
                 tab.label,

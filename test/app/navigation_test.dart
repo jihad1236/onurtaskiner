@@ -44,6 +44,24 @@ void main() {
     AppRoutes.editProfile,
     AppRoutes.paymentHistory,
     AppRoutes.colour,
+    AppRoutes.ownerSetup,
+    AppRoutes.ownerProfile,
+    AppRoutes.ownerAddCard,
+    AppRoutes.ownerNewVenue,
+    // The owner starts with no venues, so these show their "not found" state.
+    AppRoutes.ownerVenue('none'),
+    AppRoutes.ownerEditVenue('none'),
+    AppRoutes.ownerBooking('none'),
+    AppRoutes.team('none'),
+    AppRoutes.newShift('none'),
+    AppRoutes.shift('none', 'none'),
+    AppRoutes.newMember('none'),
+    AppRoutes.member('none', 'none'),
+    AppRoutes.verify,
+    AppRoutes.verifyForm,
+    AppRoutes.verifyThanks,
+    AppRoutes.verifyPayment,
+    AppRoutes.verified,
   ];
 
   for (final path in paths) {

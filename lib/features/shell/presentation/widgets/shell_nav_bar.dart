@@ -1,18 +1,21 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../models/nav_tab.dart';
 import '../models/shell_tab.dart';
 import 'shell_nav_item.dart';
 
-class ShellNavBar extends StatelessWidget {
+class ShellNavBar<T extends NavTab> extends StatelessWidget {
   const ShellNavBar({
     required this.selected,
     required this.onSelected,
+    this.tabs = ShellTab.values,
     super.key,
   });
 
-  final ShellTab selected;
-  final ValueChanged<ShellTab> onSelected;
+  final T selected;
+  final ValueChanged<T> onSelected;
+  final List<NavTab> tabs;
 
   @override
   Widget build(BuildContext context) {
@@ -24,12 +27,12 @@ class ShellNavBar extends StatelessWidget {
         top: false,
         child: Row(
           children: [
-            for (final tab in ShellTab.values)
+            for (final tab in tabs)
               Expanded(
                 child: ShellNavItem(
                   tab: tab,
                   isSelected: tab == selected,
-                  onTap: () => onSelected(tab),
+                  onTap: () => onSelected(tab as T),
                 ),
               ),
           ],
