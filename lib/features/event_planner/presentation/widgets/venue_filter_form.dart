@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/responsive/sizer.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/select_field.dart';
 import '../../domain/entities/venue_filter.dart';
 import '../models/venue_filter_ui.dart';
@@ -152,7 +153,7 @@ class VenueFilterForm extends StatelessWidget {
           title: AppStrings.ratingsAndReviews,
           child: Row(
             children: [
-              Icon(Icons.star, size: 18.r, color: gold),
+              Icon(Icons.star, size: 18.r, color: AppColors.secondary),
               SizedBox(width: 4.w),
               Text(
                 filter.minRating.toStringAsFixed(1),

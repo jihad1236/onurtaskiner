@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/responsive/sizer.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_icon.dart';
 import '../../domain/entities/provider_profile.dart';
 
@@ -14,7 +15,7 @@ class RatingSummary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final gold = theme.colorScheme.secondary;
+    const gold = AppColors.secondary;
 
     return Column(
       children: [

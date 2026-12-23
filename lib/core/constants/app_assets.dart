@@ -114,6 +114,7 @@ abstract final class AppAssets {
   static const iconProfileLanguage = '$_icons/profile_language.svg';
   static const iconProfileNotification = '$_icons/profile_notification.svg';
   static const iconProfileCard = '$_icons/profile_card.svg';
+  static const iconProfileColour = '$_icons/profile_colour.svg';
   static const iconProfileSwitch = '$_icons/profile_switch.svg';
   static const iconProfileLogout = '$_icons/profile_logout.svg';
   static const iconWalletCard = '$_icons/wallet_card.svg';

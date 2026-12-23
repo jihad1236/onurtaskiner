@@ -16,12 +16,14 @@ class BookingVenueHeader extends StatelessWidget {
     required this.venue,
     required this.title,
     required this.onBack,
+    this.onCompare,
     super.key,
   });
 
   final BookingVenue venue;
   final String title;
   final VoidCallback onBack;
+  final VoidCallback? onCompare;
 
   @override
   Widget build(BuildContext context) {
@@ -101,7 +103,11 @@ class BookingVenueHeader extends StatelessWidget {
               ),
               Row(
                 children: [
-                  AppIcon(AppAssets.iconStar, size: 14, color: gold),
+                  const AppIcon(
+                    AppAssets.iconStar,
+                    size: 14,
+                    color: AppColors.secondary,
+                  ),
                   SizedBox(width: 4.w),
                   Text(
                     '${venue.rating} (${venue.reviewCount} '
@@ -122,7 +128,7 @@ class BookingVenueHeader extends StatelessWidget {
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
-                  onPressed: () => showComingSoon(context),
+                  onPressed: onCompare ?? () => showComingSoon(context),
                   style: TextButton.styleFrom(foregroundColor: gold),
                   child: const Text(AppStrings.compare),
                 ),

@@ -19,6 +19,7 @@ class PlannerHomeScreen extends ConsumerWidget {
     this.onFilter,
     this.onExploreVenues,
     this.onOpenServices,
+    this.onOpenServiceCategory,
     this.onNotifications,
     super.key,
   });
@@ -32,6 +33,7 @@ class PlannerHomeScreen extends ConsumerWidget {
   final VoidCallback? onFilter;
   final VoidCallback? onExploreVenues;
   final VoidCallback? onOpenServices;
+  final ValueChanged<String>? onOpenServiceCategory;
   final VoidCallback? onNotifications;
 
   @override
@@ -62,6 +64,7 @@ class PlannerHomeScreen extends ConsumerWidget {
               onOpenVenue: onOpenVenue,
               onExploreVenues: onExploreVenues,
               onOpenServices: onOpenServices,
+              onOpenServiceCategory: onOpenServiceCategory,
             ),
             error: (error, _) => FailureView(
               message: (error as Failure).message,

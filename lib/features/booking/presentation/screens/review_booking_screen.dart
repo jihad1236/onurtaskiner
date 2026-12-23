@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/responsive/sizer.dart';
 import '../../../../core/widgets/app_button.dart';
+import '../../../../core/widgets/app_page_bar.dart';
 import '../../../../core/widgets/booking_timeline.dart';
 import '../../../../core/widgets/loadable_view.dart';
 import '../models/booking_ui.dart';
@@ -18,6 +19,7 @@ class ReviewBookingScreen extends ConsumerWidget {
     required this.onBack,
     required this.onProceedToPayment,
     required this.onInviteGuest,
+    this.onCompare,
     this.bottomNavigationBar,
     super.key,
   });
@@ -26,14 +28,21 @@ class ReviewBookingScreen extends ConsumerWidget {
   final VoidCallback onBack;
   final VoidCallback onProceedToPayment;
   final VoidCallback onInviteGuest;
+  final VoidCallback? onCompare;
   final Widget? bottomNavigationBar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final details = ref.watch(bookingDetailsProvider(bookingId));
+
     return Scaffold(
+      // The cover photo carries the back button once it has loaded.
+      appBar: details.hasValue
+          ? null
+          : AppPageBar(title: AppStrings.startBooking, onBack: onBack),
       bottomNavigationBar: bottomNavigationBar,
       body: LoadableView(
-        value: ref.watch(bookingDetailsProvider(bookingId)),
+        value: details,
         onRetry: () => ref.invalidate(bookingDetailsProvider(bookingId)),
         builder: (details) => ListView(
           padding: EdgeInsets.zero,
@@ -42,6 +51,7 @@ class ReviewBookingScreen extends ConsumerWidget {
               venue: details.venue,
               title: AppStrings.startBooking,
               onBack: onBack,
+              onCompare: onCompare,
             ),
             Padding(
               padding: EdgeInsets.all(20.r),

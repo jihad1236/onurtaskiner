@@ -3,10 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/responsive/sizer.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/coming_soon.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/map_preview.dart';
+import '../../domain/entities/gender.dart';
 import '../providers/profile_setup_controller.dart';
 import '../widgets/avatar_picker.dart';
 import '../widgets/category_grid.dart';
@@ -57,7 +60,7 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
       }
     });
 
-    return Scaffold(
+    final screen = Scaffold(
       appBar: AppBar(title: const Text(AppStrings.profileSetup)),
       body: SafeArea(
         child: Form(
@@ -120,5 +123,13 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
         ),
       ),
     );
+
+    // The app only turns pink once the profile is saved, so preview it here.
+    // Builder gives the screen's own lookups the previewed theme.
+    if (state.gender != Gender.female) return screen;
+    final preview = Theme.of(context).brightness == Brightness.dark
+        ? AppTheme.dark(AppColors.pink)
+        : AppTheme.light(AppColors.pink);
+    return Theme(data: preview, child: screen);
   }
 }

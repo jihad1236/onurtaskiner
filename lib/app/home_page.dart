@@ -39,6 +39,7 @@ class HomePage extends ConsumerWidget {
           onFilter: () => context.push(AppRoutes.filter),
           onExploreVenues: () => context.push(AppRoutes.venues),
           onOpenServices: () => context.push(AppRoutes.services),
+          onOpenServiceCategory: (id) => context.push(AppRoutes.providers(id)),
           onNotifications: () => context.push(AppRoutes.notifications),
         ),
         ShellTab.checklist => ChecklistScreen(
@@ -61,6 +62,7 @@ class HomePage extends ConsumerWidget {
           onPaymentHistory: () => context.push(AppRoutes.paymentHistory),
           onNotifications: () => context.push(AppRoutes.notifications),
           onSwitchRole: () => context.go(AppRoutes.roleSelection),
+          onColour: () => context.push(AppRoutes.colour),
           onLogout: () => _logout(context, ref),
         ),
       },

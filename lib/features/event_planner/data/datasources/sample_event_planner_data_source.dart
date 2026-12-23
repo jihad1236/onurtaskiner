@@ -122,17 +122,17 @@ class SampleEventPlannerDataSource implements EventPlannerDataSource {
       'nearby': [_venues[1], _venues[0]],
       'services': [
         {
-          'id': 'photo',
+          'id': 'photography',
           'name': 'Photography',
           'image': AppAssets.servicePhotography,
         },
         {
-          'id': 'video',
+          'id': 'videography',
           'name': 'Videography',
           'image': AppAssets.serviceVideography,
         },
         {
-          'id': 'fun',
+          'id': 'entertainment',
           'name': 'Entertainment',
           'image': AppAssets.serviceEntertainment,
         },

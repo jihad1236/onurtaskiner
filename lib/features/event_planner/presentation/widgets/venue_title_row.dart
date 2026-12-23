@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/responsive/sizer.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_icon.dart';
 import '../../domain/entities/venue.dart';
 
@@ -45,7 +46,11 @@ class VenueTitleRow extends StatelessWidget {
               ),
               Row(
                 children: [
-                  AppIcon(AppAssets.iconStar, size: 16.r, color: gold),
+                  AppIcon(
+                    AppAssets.iconStar,
+                    size: 16.r,
+                    color: AppColors.secondary,
+                  ),
                   SizedBox(width: 4.w),
                   Flexible(
                     child: Text(

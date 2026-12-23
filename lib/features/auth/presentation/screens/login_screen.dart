@@ -19,6 +19,7 @@ class LoginScreen extends ConsumerStatefulWidget {
     this.onSignUp,
     this.onForgotPassword,
     this.onBack,
+    this.onSkip,
     super.key,
   });
 
@@ -26,6 +27,9 @@ class LoginScreen extends ConsumerStatefulWidget {
   final VoidCallback? onSignUp;
   final VoidCallback? onForgotPassword;
   final VoidCallback? onBack;
+
+  /// Continues without an account. `null` hides the link.
+  final VoidCallback? onSkip;
 
   @override
   ConsumerState<LoginScreen> createState() => _LoginScreenState();
@@ -105,6 +109,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           ),
           child: const Text(AppStrings.forgotPasswordLink),
         ),
+        if (widget.onSkip != null)
+          TextButton(
+            onPressed: widget.onSkip,
+            child: const Text(AppStrings.skipForNow),
+          ),
         SizedBox(height: 120.h),
         AuthSwitchPrompt(
           question: AppStrings.noAccount,

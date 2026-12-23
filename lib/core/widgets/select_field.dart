@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../constants/app_assets.dart';
 import '../responsive/sizer.dart';
+import '../theme/app_theme.dart';
 import 'app_icon.dart';
 
 /// A filled drop-down. The caller keeps the selected value.
@@ -28,7 +29,9 @@ class SelectField<T> extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 12.w),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest,
+        color: theme.colorScheme.isTinted
+            ? theme.colorScheme.primary.withValues(alpha: 0.12)
+            : theme.colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(8.r),
       ),
       child: DropdownButtonHideUnderline(

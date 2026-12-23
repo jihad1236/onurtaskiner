@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/responsive/sizer.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/coming_soon.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_icon.dart';
@@ -77,9 +78,7 @@ class VenueDetailsContent extends StatelessWidget {
           ],
           TextButton.icon(
             onPressed: comingSoon,
-            style: TextButton.styleFrom(
-              foregroundColor: theme.colorScheme.secondary,
-            ),
+            style: TextButton.styleFrom(foregroundColor: AppColors.secondary),
             iconAlignment: IconAlignment.end,
             icon: const AppIcon(AppAssets.iconArrowForward, size: 16),
             label: const Text(AppStrings.exploreAll),

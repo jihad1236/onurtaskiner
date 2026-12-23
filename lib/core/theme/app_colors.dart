@@ -8,6 +8,16 @@ abstract final class AppColors {
   static const Color secondaryLight = Color(0xFFFBF7EB);
   static const Color accent = Color(0xFF2F6BFF);
 
+  // ─── Picked accents ────────────────────────────────────
+  static const Color pink = Color(0xFFFF2D55);
+  static const Color swatchGreen = Color(0xFF34C759);
+  static const Color swatchRed = Color(0xFFFF3B30);
+  static const Color swatchBlue = Color(0xFF007AFF);
+  static const Color swatchPurple = Color(0xFFAF52DE);
+  static const Color swatchOrange = Color(0xFFFF9500);
+  static const Color swatchMint = Color(0xFF00C7BE);
+  static const Color swatchBrown = Color(0xFFA2845E);
+
   // ─── Status ────────────────────────────────────────────
   static const Color success = Color(0xFF22C55E);
   static const Color warning = Color(0xFFF59E0B);

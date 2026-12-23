@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/screens/change_password_screen.dart';
@@ -5,20 +6,28 @@ import '../../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/otp_screen.dart';
 import '../../features/auth/presentation/screens/sign_up_screen.dart';
+import '../../features/onboarding/presentation/providers/onboarding_providers.dart';
 import 'app_routes.dart';
 import 'back.dart';
 
 typedef _ResetCode = ({String recipient, String code});
 
 /// The recipient and code travel in `extra` to keep them out of URLs.
-final authRoute = GoRoute(
+GoRoute authRoute(Ref ref) => GoRoute(
   path: AppRoutes.login,
-  builder: (context, state) => LoginScreen(
-    onLoggedIn: () => context.go(AppRoutes.home),
-    onSignUp: () => context.push(AppRoutes.signUp),
-    onForgotPassword: () => context.push(AppRoutes.forgotPassword),
-    onBack: context.canPop() ? context.pop : null,
-  ),
+  builder: (context, state) {
+    // Without a saved profile this is a step of onboarding, not a return visit.
+    final isOnboarding = ref.read(savedProfileProvider) == null;
+    final next = isOnboarding ? AppRoutes.profileSetup : AppRoutes.home;
+
+    return LoginScreen(
+      onLoggedIn: () => context.go(next),
+      onSkip: isOnboarding ? () => context.go(next) : null,
+      onSignUp: () => context.push(AppRoutes.signUp),
+      onForgotPassword: () => context.push(AppRoutes.forgotPassword),
+      onBack: context.canPop() ? context.pop : null,
+    );
+  },
   routes: [
     GoRoute(
       path: 'sign-up',

@@ -5,7 +5,9 @@ import '../core/providers/core_providers.dart';
 import '../core/responsive/sizer.dart';
 import '../core/theme/app_theme.dart';
 import '../core/widgets/connectivity_listener.dart';
+import '../features/settings/presentation/models/accent_color_ui.dart';
 import '../features/settings/presentation/providers/theme_mode_provider.dart';
+import 'accent_provider.dart';
 import 'router/app_router.dart';
 import 'router/app_routes.dart';
 
@@ -24,6 +26,8 @@ class _AppState extends ConsumerState<App> {
     final router = ref.watch(routerProvider);
     final themeMode = ref.watch(themeModeProvider);
 
+    final accent = ref.watch(accentProvider).color;
+
     ref.listen(sessionExpiredProvider, (_, _) => router.go(AppRoutes.login));
 
     return Sizer(
@@ -32,8 +36,8 @@ class _AppState extends ConsumerState<App> {
         scaffoldMessengerKey: _messengerKey,
         routerConfig: router,
         themeMode: themeMode,
-        theme: AppTheme.light,
-        darkTheme: AppTheme.dark,
+        theme: AppTheme.light(accent),
+        darkTheme: AppTheme.dark(accent),
         builder: (context, child) => MediaQuery(
           // The design is fixed-scale, so system font scaling is ignored.
           data: MediaQuery.of(

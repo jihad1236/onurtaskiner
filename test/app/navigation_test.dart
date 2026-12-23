@@ -43,6 +43,7 @@ void main() {
     AppRoutes.chatMembers('birthday-group'),
     AppRoutes.editProfile,
     AppRoutes.paymentHistory,
+    AppRoutes.colour,
   ];
 
   for (final path in paths) {

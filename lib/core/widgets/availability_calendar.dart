@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../constants/app_strings.dart';
 import '../responsive/sizer.dart';
-import '../theme/app_colors.dart';
 
 /// Month calendar on which booked days cannot be picked.
 class AvailabilityCalendar extends StatelessWidget {
@@ -37,10 +36,10 @@ class AvailabilityCalendar extends StatelessWidget {
             borderRadius: BorderRadius.circular(12.r),
           ),
           child: Theme(
-            // Gold marks the chosen day throughout the design.
+            // The highlight colour marks the chosen day throughout the design.
             data: theme.copyWith(
               colorScheme: theme.colorScheme.copyWith(
-                primary: AppColors.secondary,
+                primary: theme.colorScheme.secondary,
               ),
             ),
             child: CalendarDatePicker(

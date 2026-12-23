@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/responsive/sizer.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/result.dart';
 import '../../../../core/widgets/app_icon.dart';
 import '../providers/catalogue_providers.dart';
@@ -77,7 +78,11 @@ class _ReviewFormState extends ConsumerState<ReviewForm> {
                   children: [
                     Text('$stars'),
                     SizedBox(width: 4.w),
-                    AppIcon(AppAssets.iconStar, size: 12.r, color: gold),
+                    AppIcon(
+                      AppAssets.iconStar,
+                      size: 12.r,
+                      color: AppColors.secondary,
+                    ),
                   ],
                 ),
               ),

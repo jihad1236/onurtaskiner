@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/chat/presentation/screens/conversation_screen.dart';
@@ -5,6 +6,8 @@ import '../../features/chat/presentation/screens/group_members_screen.dart';
 import '../../features/checklist/presentation/screens/new_checklist_screen.dart';
 import '../../features/profile/presentation/screens/edit_profile_screen.dart';
 import '../../features/profile/presentation/screens/payment_history_screen.dart';
+import '../../features/settings/presentation/screens/colour_picker_screen.dart';
+import '../accent_provider.dart';
 import '../tab_nav_bar.dart';
 import 'app_routes.dart';
 import 'back.dart';
@@ -53,6 +56,16 @@ final tabRoutes = <RouteBase>[
     builder: (context, state) => PaymentHistoryScreen(
       onBack: context.back,
       bottomNavigationBar: const TabNavBar(),
+    ),
+  ),
+  GoRoute(
+    path: 'profile/colour',
+    builder: (context, state) => Consumer(
+      builder: (context, ref, _) => ColourPickerScreen(
+        current: ref.watch(accentProvider),
+        onDone: context.back,
+        bottomNavigationBar: const TabNavBar(),
+      ),
     ),
   ),
 ];

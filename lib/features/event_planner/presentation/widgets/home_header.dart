@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/responsive/sizer.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_icon.dart';
 
 class HomeHeader extends StatelessWidget {
@@ -52,7 +53,7 @@ class HomeHeader extends StatelessWidget {
         FilledButton(
           onPressed: onGoPro,
           style: FilledButton.styleFrom(
-            backgroundColor: theme.colorScheme.secondary,
+            backgroundColor: AppColors.secondary,
             foregroundColor: theme.colorScheme.onSecondary,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(10.r),

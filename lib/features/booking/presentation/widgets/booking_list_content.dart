@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/responsive/sizer.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/app_icon.dart';
 import '../../domain/entities/booking.dart';
 import '../../domain/entities/booking_status.dart';
@@ -40,6 +41,10 @@ class _BookingListContentState extends State<BookingListContent> {
       ),
     };
 
+    final heading = theme.colorScheme.isTinted
+        ? theme.colorScheme.primary
+        : null;
+
     return ListView(
       padding: EdgeInsets.all(20.r),
       children: [
@@ -48,7 +53,7 @@ class _BookingListContentState extends State<BookingListContent> {
             Expanded(
               child: Text(
                 AppStrings.bookingList,
-                style: theme.textTheme.titleLarge,
+                style: theme.textTheme.titleLarge?.copyWith(color: heading),
               ),
             ),
             PopupMenuButton<BookingSort>(
@@ -78,7 +83,10 @@ class _BookingListContentState extends State<BookingListContent> {
         for (final MapEntry(:key, :value) in sections.entries)
           if (value.isNotEmpty) ...[
             SizedBox(height: 16.h),
-            Text(key, style: theme.textTheme.titleMedium),
+            Text(
+              key,
+              style: theme.textTheme.titleMedium?.copyWith(color: heading),
+            ),
             SizedBox(height: 10.h),
             for (final booking in value)
               BookingCard(

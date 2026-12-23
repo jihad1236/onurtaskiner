@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/responsive/sizer.dart';
 import '../../../../core/widgets/app_button.dart';
+import '../../../../core/widgets/app_page_bar.dart';
 import '../../../../core/widgets/loadable_view.dart';
 import '../providers/booking_queries.dart';
 import '../widgets/booking_summary.dart';
@@ -16,6 +17,7 @@ class BookingDetailsScreen extends ConsumerWidget {
     required this.onInviteGuest,
     required this.onGuestList,
     required this.onProceedToPayment,
+    this.onCompare,
     this.bottomNavigationBar,
     super.key,
   });
@@ -27,14 +29,21 @@ class BookingDetailsScreen extends ConsumerWidget {
 
   /// Offered only while the deposit is unpaid.
   final VoidCallback onProceedToPayment;
+  final VoidCallback? onCompare;
   final Widget? bottomNavigationBar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final details = ref.watch(bookingDetailsProvider(bookingId));
+
     return Scaffold(
+      // The cover photo carries the back button once it has loaded.
+      appBar: details.hasValue
+          ? null
+          : AppPageBar(title: AppStrings.bookingDetails, onBack: onBack),
       bottomNavigationBar: bottomNavigationBar,
       body: LoadableView(
-        value: ref.watch(bookingDetailsProvider(bookingId)),
+        value: details,
         onRetry: () => ref.invalidate(bookingDetailsProvider(bookingId)),
         builder: (details) => ListView(
           padding: EdgeInsets.zero,
@@ -43,6 +52,7 @@ class BookingDetailsScreen extends ConsumerWidget {
               venue: details.venue,
               title: AppStrings.bookingDetails,
               onBack: onBack,
+              onCompare: onCompare,
             ),
             Padding(
               padding: EdgeInsets.all(20.r),

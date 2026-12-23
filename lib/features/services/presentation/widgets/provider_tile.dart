@@ -20,7 +20,7 @@ class ProviderTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final gold = theme.colorScheme.secondary;
+    const gold = AppColors.secondary;
 
     return Material(
       color: theme.colorScheme.surfaceContainerHighest,
